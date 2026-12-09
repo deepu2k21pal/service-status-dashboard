@@ -1,0 +1,27 @@
+name: Deploy Website
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check files
+        run: |
+          test -f index.html
+          test -f styles.css
+          test -f app.js
+
+      - name: Check dashboard text
+        run: grep -q "Service Status Dashboard" index.html
+
+      - name: Check form id
+        run: grep -q 'id="incident-form"' index.html
+
+      - name: Validate JavaScript
+        run: node --check app.js
