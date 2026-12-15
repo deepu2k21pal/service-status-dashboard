@@ -1,28 +1,85 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Service Status Dashboard</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Status Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
+  <main class="container">
 
-<h1>Service Status Dashboard</h1>
-<p>IT Operations · Demo Environment</p>
+    <header>
+      <h1>Service Status Dashboard</h1>
+      <p>IT Operations · Demo Environment</p>
+      <h2>Release v2</h2>
+    </header>
 
-<h2>Release v2</h2>
+    <section>
+      <h2>Service Overview</h2>
 
-<ul>
-    <li>Employee Portal - Operational</li>
-    <li>Payments API - Degraded</li>
-    <li>Notification Service - Outage</li>
-</ul>
+      <div class="summary">
+        <p>Operational: <strong>2</strong></p>
+        <p>Degraded: <strong>0</strong></p>
+        <p>Outage: <strong>1</strong></p>
+      </div>
 
-<form id="incident-form">
-    <input type="text" placeholder="Incident Summary">
-    <button type="submit">Submit Demo Report</button>
-</form>
+      <p id="overall-status">Some services are affected</p>
 
-<script src="app.js"></script>
+      <label for="status-filter">Filter by Status:</label>
+      <select id="status-filter">
+        <option value="all">All statuses</option>
+        <option value="Operational">Operational</option>
+        <option value="Degraded">Degraded</option>
+        <option value="Outage">Outage</option>
+      </select>
 
+      <div id="service-list">
+        <div class="service-card" data-status="Operational">
+          <h3>Employee Portal</h3>
+          <p>Operational</p>
+        </div>
+
+        <div class="service-card" data-status="Operational">
+          <h3>Payments API</h3>
+          <p>Operational</p>
+          <p>Payment confirmations are back to normal.</p>
+        </div>
+
+        <div class="service-card" data-status="Outage">
+          <h3>Notification Service</h3>
+          <p>Outage</p>
+        </div>
+      </div>
+
+      <p id="empty-message" hidden>No services match this status.</p>
+    </section>
+
+    <section>
+      <h2>Report an Incident</h2>
+
+      <form id="incident-form" novalidate>
+        <label for="service">Select Service:</label>
+        <select id="service" name="service">
+          <option value="">Choose a service</option>
+          <option value="Employee Portal">Employee Portal</option>
+          <option value="Payments API">Payments API</option>
+          <option value="Notification Service">Notification Service</option>
+        </select>
+
+        <label for="summary">Incident Summary:</label>
+        <textarea id="summary" name="summary"
+          placeholder="Describe the incident"></textarea>
+
+        <button type="submit">Submit Demo Report</button>
+      </form>
+
+      <p id="form-message" role="status" aria-live="polite"></p>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
 </body>
 </html>
