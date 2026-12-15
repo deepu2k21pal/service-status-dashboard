@@ -1,13 +1,148 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    margin: 20px;
-    background: #f4f4f4;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6fb;
+  color: #1e293b;
 }
 
-h1 {
-    color: #333;
+.container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 25px;
 }
 
-h2 {
-    color: blue;
+header {
+  background: #173b70;
+  color: white;
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+header h1 {
+  margin-top: 0;
+}
+
+header h2 {
+  color: #93c5fd;
+}
+
+section {
+  background: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.summary p {
+  background: #e8f0ff;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+#overall-status {
+  background: #fff3cd;
+  padding: 12px;
+  border-radius: 8px;
+  color: #856404;
+  font-weight: bold;
+}
+
+.service-card {
+  background: #f8fafc;
+  border-left: 5px solid #2563eb;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 8px;
+}
+
+.service-card[data-status="Operational"] {
+  border-color: #16a34a;
+}
+
+.service-card[data-status="Outage"] {
+  border-color: #dc2626;
+}
+
+.service-card[data-status="Degraded"] {
+  border-color: #d97706;
+}
+
+label {
+  display: block;
+  margin: 15px 0 8px;
+  font-weight: bold;
+}
+
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+button {
+  margin-top: 15px;
+  background: #2563eb;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+button:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+#form-message {
+  font-weight: bold;
+}
+
+#empty-message {
+  padding: 15px;
+  color: #64748b;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .container {
+    margin: 10px auto;
+    padding: 12px;
+  }
+
+  header,
+  section {
+    padding: 18px;
+  }
 }
